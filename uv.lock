@@ -137,7 +137,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "duckdb", specifier = ">=2.0.0" },
-    { name = "plumcraft-engine", git = "https://github.com/seantrue/plumcraft?subdirectory=python&rev=34f6aea64ecea71accb240cda972330f3b242d45" },
+    { name = "plumcraft-engine", specifier = ">=0.3,<0.4" },
     { name = "pytz", specifier = ">=2026.6" },
 ]
 
@@ -325,12 +325,16 @@ wheels = [
 
 [[package]]
 name = "plumcraft-engine"
-version = "0.2.0"
-source = { git = "https://github.com/seantrue/plumcraft?subdirectory=python&rev=34f6aea64ecea71accb240cda972330f3b242d45#34f6aea64ecea71accb240cda972330f3b242d45" }
+version = "0.3.0"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
     { name = "pillow" },
     { name = "pyuncommonkit" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/9a/e5/6874b6d59211b497edfc4f373ef2122283389188285c554fecafd4c3af5d/plumcraft_engine-0.3.0.tar.gz", hash = "sha256:b7c6b55c2777dd32771dceb8737b26ffeab9d40506e774b0c57e65f06c896a8e", size = 299588, upload-time = "2026-11-26T03:46:42.889Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/27/ab/93afa4b29fa36e14413b6ef1f9c98904507dc97eb22ea9dda64c8f557a1f/plumcraft_engine-0.3.0-py3-none-any.whl", hash = "sha256:e975d5f5c3f012dfff1600a5d6e868c27af50ded9d330b127946169a47ffa9be", size = 202471, upload-time = "2026-11-26T03:46:41.728Z" },
 ]
 
 [[package]]
@@ -369,15 +373,15 @@ wheels = [
 
 [[package]]
 name = "pyuncommonkit"
-version = "0.2.0"
+version = "0.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "blake3" },
     { name = "numpy" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/67/43/8a171f72f34ad24f5c20ca6243fad42c98d855d5fc01a8260380810817d9/pyuncommonkit-0.2.0.tar.gz", hash = "sha256:d7b086869752a89a124734c2de42db4b064098d1fb76b31ce9d494e45db4f075", size = 39378, upload-time = "2026-11-13T02:47:52.844Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/7d/32/f5711c501bb1f4619bb0d50d6201a26e0a1e2b93bd2290b3868586284a53/pyuncommonkit-0.3.0.tar.gz", hash = "sha256:10edd6ed15a983e8bf61da4594b9a640eb3ee047709ddcefe966d6e801094b8f", size = 41097, upload-time = "2026-11-23T19:47:36.1Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fe/89/a7d9f521138b144ed4035a53fdd2cbda95d789053f2601433f7cb1b04600/pyuncommonkit-0.2.0-py3-none-any.whl", hash = "sha256:e9e955dc794333a0da4ff0ba34d8c39e43778573437d7f9383d7ad015b03106f", size = 44624, upload-time = "2026-11-13T02:47:51.825Z" },
+    { url = "https://files.pythonhosted.org/packages/be/3c/f68f5414c51f37a9c3e3ce0e126f2a22f1f2e6c6d1e67369a055761d5c2a/pyuncommonkit-0.3.0-py3-none-any.whl", hash = "sha256:d0ccbddc742b54c7cec85137cbb52982e187a5984129727f88fd3d4961a6a89a", size = 46781, upload-time = "2026-11-23T19:47:35.214Z" },
 ]
 
 [[package]]

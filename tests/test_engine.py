@@ -5,7 +5,7 @@ import json
 import os
 from pathlib import Path
 
-from plumcraft_engine.cli import Local
+from plumcraft_engine.cli import Local, hello
 from plumcraft_engine.conformance import Run
 
 from plumcraft_duckdb import DuckdbEngine
@@ -28,3 +28,17 @@ def test_the_demo_runs_every_node(demo):
     finally:
         conn.close()
     assert states == {n: "done" for n in demo["nodes"]}
+
+
+def test_the_acknowledgements_list_what_it_is_built_from():
+    """The editor's Acknowledgements window: hello offers the capability, and the operation answers
+    the licences of the SDK, of what the engine is built from, and of what those require."""
+    conn = Local(DuckdbEngine)
+    try:
+        assert "acknowledgements" in hello(conn)["caps"]
+        ack = conn.call("acknowledgements", {})
+    finally:
+        conn.close()
+    names = {p["name"].lower() for g in ack["groups"] for p in g["packages"]}
+    assert {"plumcraft-engine", "duckdb", "pytz"} <= names
+    assert all(g["licence"] and g["text"].strip() for g in ack["groups"])

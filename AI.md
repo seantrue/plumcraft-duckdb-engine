@@ -10,6 +10,21 @@ The maintainer asked for the engine and chose the language. They wrote PlumCraft
 
 ## Contributions
 
+### 2026-11-28 — On the released SDK 0.3 (PlumCraft 0.8.0), with acknowledgements (Claude Opus 5.5)
+
+**What the maintainer asked for:** "External engines (opencv, for instance) need to be brought up to date with the new engine spec." Then: "fix b181, then FR7". How far each engine should go was not settled; the controlling session read it as: the released SDK, the tests and conformance passing on it, and what the spec now asks of an engine where it is small, with anything larger written up as a proposal.
+
+**What the AI did:**
+- `pyproject.toml`, `uv.lock`: `plumcraft-engine>=0.3,<0.4` from PyPI. The old line, `>=0.2,<0.3`, shut 0.3.0 out, and the git pin to PlumCraft `34f6aea` is gone. `pyuncommonkit` 0.2.0 to 0.3.0.
+- `src/plumcraft_duckdb/__init__.py` (+6): `dependencies = ("duckdb",)`, so DuckDB's version joins the memo salt and an upgrade never serves a result the old version made (it was missing; OpenCV's engine had the same line for OpenCV); and `acknowledgements = ("plumcraft-engine", "duckdb", "pytz")` for the editor's Acknowledgements window.
+- `tests/test_engine.py` (+15): hello offers `acknowledgements` and the operation names the SDK, DuckDB and pytz. The golden catalogue is unchanged: this engine offers no building blocks.
+- README (+5 −2): where the SDK comes from now, and no more "until the SDK release with `register` is on PyPI". `__main__.py`'s docstring as generated now.
+- **Capabilities:** `acknowledgements` taken up. `lists.nested` and `view.derive` come free from the SDK host (a TABLE result gets the editor's derived views). `output.save.question` does not apply: the question is asked only by picture formats saving an ARRAY, and this engine outputs TABLE, JSON, SVG and TEXT.
+
+**Known, not fixed:** DuckDB's wheel installs only its own MIT licence, not the notices of the libraries compiled into it, so the list says less than DuckDB is built from.
+
+**Checked** (fresh scratch store each run, `COMMONKIT_HASH=b3`): before any change, 31 passed on the old pin; after, `uv run pytest` 32 passed, `ruff check` and `ruff format --check` clean; `scripts/conform`: 14 of 14 cases in `plumcraft-engine check`, 18 of 18 in `plumcraft conform` (a PlumCraft release build from 2026-11-25). Not run: the editor, Windows.
+
 ### 2026-11-13 — The SDK pin moved to PlumCraft 0.7.0: commonkit's hash switch (Claude Opus 5.5)
 
 **What the maintainer asked for:** the commonkit hash facade, layer 3 (plum `docs/plans/2026-11-12-commonkit-hash-facade.md` §3.8, the maintainer's D23 1a): move the PlumCraft dependents onto the release that hashes through commonkit's facade, so every handle is in one algorithm, chosen by commonkit's `HASH` (the store's `.policy.json`, then `COMMONKIT_HASH`, then `b3`).
