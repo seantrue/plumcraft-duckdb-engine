@@ -1,12 +1,12 @@
 [project]
 name = "duckdb-engine"
-version = "0.1.0"
+version = "0.1.1"
 description = "DuckDB: a PlumCraft engine"
 requires-python = ">=3.12"
 license = "MIT OR Apache-2.0"
 dependencies = [
     "duckdb>=2.0.0",
-    "plumcraft-engine>=0.3,<0.4",
+    "plumcraft-engine>=0.3.1,<0.4",
     "pytz>=2026.6",
 ]
 
@@ -42,7 +42,7 @@ pythonpath = ["src"]
 # What `plumcraft-engine nodes`, `run` and `check` use here.
 [tool.plumcraft]
 engine = "plumcraft_duckdb:DuckdbEngine"
-demo = "examples/demo.json"
+demo = "examples/demo.plum"
 
 [tool.plumcraft.conformance]
 slow = "duckdb.slow"

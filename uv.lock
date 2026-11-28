@@ -120,7 +120,7 @@ wheels = [
 
 [[package]]
 name = "duckdb-engine"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "." }
 dependencies = [
     { name = "duckdb" },
@@ -137,7 +137,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "duckdb", specifier = ">=2.0.0" },
-    { name = "plumcraft-engine", specifier = ">=0.3,<0.4" },
+    { name = "plumcraft-engine", specifier = ">=0.3.1,<0.4" },
     { name = "pytz", specifier = ">=2026.6" },
 ]
 
@@ -325,16 +325,16 @@ wheels = [
 
 [[package]]
 name = "plumcraft-engine"
-version = "0.3.0"
+version = "0.3.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
     { name = "pillow" },
     { name = "pyuncommonkit" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/9a/e5/6874b6d59211b497edfc4f373ef2122283389188285c554fecafd4c3af5d/plumcraft_engine-0.3.0.tar.gz", hash = "sha256:b7c6b55c2777dd32771dceb8737b26ffeab9d40506e774b0c57e65f06c896a8e", size = 299588, upload-time = "2026-11-26T03:46:42.889Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/04/4e/c75f766ce004461a88eac939d2c9671b8b96ad1127068bfe30fb549f3db4/plumcraft_engine-0.3.1.tar.gz", hash = "sha256:6201f6cc7a10c96afe44f8c8c390cfe1aeccfdae86328d2e3ccb121bb1c6a48a", size = 315382, upload-time = "2026-11-28T17:13:06.693Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/27/ab/93afa4b29fa36e14413b6ef1f9c98904507dc97eb22ea9dda64c8f557a1f/plumcraft_engine-0.3.0-py3-none-any.whl", hash = "sha256:e975d5f5c3f012dfff1600a5d6e868c27af50ded9d330b127946169a47ffa9be", size = 202471, upload-time = "2026-11-26T03:46:41.728Z" },
+    { url = "https://files.pythonhosted.org/packages/96/fd/a0089689be7d30a608294c01ae7d16fd174b289413e4c6c80bba58c18831/plumcraft_engine-0.3.1-py3-none-any.whl", hash = "sha256:d9f2336930a8208a665ac0b71878396934c851ce47ebcd584c610f57a02e75ab", size = 206953, upload-time = "2026-11-28T17:13:05.42Z" },
 ]
 
 [[package]]
