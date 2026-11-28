@@ -8,6 +8,6 @@ if [[ $# -gt 0 && "$1" != -* ]]; then
     graph=$1
     shift
 else
-    graph=examples/demo.json
+    graph=examples/demo.plum
 fi
 exec uv run plumcraft-engine run "$graph" "$@"

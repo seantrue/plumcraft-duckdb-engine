@@ -10,6 +10,14 @@ The maintainer asked for the engine and chose the language. They wrote PlumCraft
 
 ## Contributions
 
+### 2026-11-28 — Example graphs are .plum; SDK 0.3.1 (Claude Opus 5.5)
+
+**What the maintainer asked for:** "Make .plum the default file extension for all graphs" and "fix the example graphs". Graph files keep their JSON content; only the name changes. SDK 0.3.1's `register` looks for `examples/demo.plum` first (0.3.0 knew only `demo.json`), which is why the engines waited for it.
+
+**What the AI did:** Renamed the example graph `examples/demo.json` to `examples/demo.plum` with `git mv`. `examples/data/speedtest.json` stays: it is data the demo reads, not a graph. The SDK bound becomes `plumcraft-engine>=0.3.1,<0.4` (`pyproject.toml`, the README, `uv.lock`), and the engine's version goes from 0.1.0 to 0.1.1, since the wheel carries the examples. References updated in the manifest's and `[tool.plumcraft]`'s `demo`, `scripts/run`, the two PyCharm "Run demo" configurations, `tests/conftest.py` and the README (~15 lines in all). No `.json` fallback here: the SDK has one. Older entries below still say `demo.json`; they describe what was true then.
+
+**Checked** (fresh scratch store, `COMMONKIT_HASH=b3`): before, 32 passed on origin/main; after, 32 passed; `ruff check` and `ruff format --check` clean; `plumcraft-engine check` 14 of 14 cases; `scripts/run` runs the demo to done. The wheel was built, installed into a scratch environment, and its `register --folder <scratch>` wrote a manifest whose `demo` is the packaged `demo.plum`. Not run: the editor, `plumcraft conform`, Windows.
+
 ### 2026-11-28 — On the released SDK 0.3 (PlumCraft 0.8.0), with acknowledgements (Claude Opus 5.5)
 
 **What the maintainer asked for:** "External engines (opencv, for instance) need to be brought up to date with the new engine spec." Then: "fix b181, then FR7". How far each engine should go was not settled; the controlling session read it as: the released SDK, the tests and conformance passing on it, and what the spec now asks of an engine where it is small, with anything larger written up as a proposal.
